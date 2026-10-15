@@ -1,0 +1,11 @@
+stages:
+  - test
+
+pytest:
+  stage: test
+  image: python:3.11
+  variables:
+    MPLBACKEND: Agg
+  script:
+    - python -m pip install -r requirements.txt
+    - python -m pytest -q
