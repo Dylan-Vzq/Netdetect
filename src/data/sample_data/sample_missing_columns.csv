@@ -1,0 +1,2 @@
+timestamp,source_ip,destination_ip,protocol,event_type
+2026-09-21T09:00:00,10.0.0.15,10.0.1.5,TCP,CONNECTION
