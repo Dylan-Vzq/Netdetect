@@ -1,7 +1,12 @@
-"""NetDetect application entry point (GUI to be implemented by Member 1)."""
 
 def main():
-    print("NetDetect scaffold ready. GUI implementation is upcoming.")
+    from src.gui.sample_data import make_sample_data
+    from src.gui.ui import NetDetectApp
+
+    events, detections = make_sample_data()
+    app = NetDetectApp(events, detections)
+    app.mainloop()
+
 
 if __name__ == "__main__":
     main()
