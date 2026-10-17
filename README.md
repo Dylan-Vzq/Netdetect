@@ -3,9 +3,9 @@
 Cross-platform Python desktop application for importing CSV network/security logs, detecting suspicious patterns, and reviewing stored analysis results.
 
 ## Team
-- Member 1 — GUI & visualization
-- Member 2 — CSV ingestion & SQLite
-- Member 3 — Detection rules & analysis
+- Jose — GUI & visualization
+- Isai — CSV ingestion & SQLite
+- Dylan — Detection rules & analysis
 
 Replace role labels with the three members' names.
 
