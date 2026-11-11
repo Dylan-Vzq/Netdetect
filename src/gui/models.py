@@ -12,7 +12,7 @@ class Event:
     timestamp: datetime
     source_ip: str
     destination_ip: str
-    port: int
+    port: int | None
     protocol: str
     event_type: str
     status: str

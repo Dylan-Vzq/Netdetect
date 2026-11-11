@@ -72,7 +72,7 @@ class EventTable(ctk.CTkFrame):
             value = getattr(record, self.sort_column)
             if self.sort_column == "severity":
                 return SEVERITY_RANK.get(value, -1)
-            return value.casefold() if isinstance(value, str) else value
+            return value is None, value.casefold() if isinstance(value, str) else value
         self.records.sort(key=key, reverse=self.descending)
 
     def sort(self, column):
@@ -97,7 +97,7 @@ class EventTable(ctk.CTkFrame):
                 value = getattr(record, name)
                 if name == "timestamp":
                     value = value.strftime("%Y-%m-%d %H:%M:%S")
-                values.append(value)
+                values.append("" if value is None else value)
             iid = str(index)
             self.visible[iid] = record
             self.tree.insert("", "end", iid=iid, values=values, tags=(record.severity,))
@@ -122,12 +122,12 @@ class EventTable(ctk.CTkFrame):
 
 EVENT_COLUMNS = (
     ("timestamp", "Time", 170), ("source_ip", "Source IP", 130),
-    ("destination_ip", "Destination IP", 140), ("port", "Port", 75),
+    ("destination_ip", "Destination IP", 140), ("port", "Dst port", 75),
     ("protocol", "Protocol", 85), ("event_type", "Event type", 130),
     ("status", "Status", 85), ("severity", "Severity", 90), ("id", "Event ID", 100),
 )
 DETECTION_COLUMNS = (
-    ("timestamp", "Time", 170), ("rule", "Rule", 245),
+    ("timestamp", "Window end", 170), ("rule", "Rule", 245),
     ("source_ip", "Source IP", 130), ("severity", "Severity", 90),
     ("event_count", "Events", 75), ("id", "Finding ID", 100),
 )
@@ -262,7 +262,7 @@ class DetectionResults(ctk.CTkFrame):
         self.description.configure(state="normal")
         self.description.delete("1.0", "end")
         self.description.insert("1.0", detection.description if detection else
-                                "Findings shown here are prepared examples. No analysis engine is connected.")
+                                "Select a finding to see its details.")
         self.description.configure(state="disabled")
         self.link_button.configure(state="normal" if detection and detection.event_ids else "disabled")
 
@@ -315,7 +315,7 @@ class Dashboard(ctk.CTkFrame):
         if events:
             first = min(e.timestamp for e in events).strftime("%Y-%m-%d %H:%M")
             last = max(e.timestamp for e in events).strftime("%Y-%m-%d %H:%M")
-            self.range.configure(text=f"Sample event range: {first} to {last} (local time)")
+            self.range.configure(text=f"Event range: {first} to {last} (UTC)")
         else:
             self.range.configure(text="No event data available.")
         counts = Counter(d.severity for d in detections)
@@ -351,7 +351,7 @@ class NetDetectApp(ctk.CTk):
                                    command=lambda page=name: self.show_page(page))
             button.grid(row=index, column=0, sticky="ew", padx=12, pady=5)
             self.nav[name] = button
-        label(sidebar, "Sample data only\nNo backend connected", 12, MUTED,
+        label(sidebar, "Local CSV logs", 12, MUTED,
               justify="left").grid(row=7, column=0, sticky="w", padx=20, pady=24)
 
         content = ctk.CTkFrame(self, fg_color="transparent")
@@ -364,7 +364,7 @@ class NetDetectApp(ctk.CTk):
             row=1, column=0, sticky="w", pady=(0, 14))
         notice = ctk.CTkFrame(content, fg_color="#173b3b", corner_radius=6)
         notice.grid(row=2, column=0, sticky="ew", pady=(0, 16))
-        label(notice, "Test Values  ·  All data is made up",
+        label(notice, "Events and findings for the loaded CSV",
               12, "#9fe1d5").pack(anchor="w", padx=12, pady=9)
         container = ctk.CTkFrame(content, fg_color="transparent")
         container.grid(row=3, column=0, sticky="nsew")
