@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from netdetect.data import Database, import_log_file, run_analysis
+from src.data.netdetect.data import Database, import_log_file, run_analysis
 
 from src.detection.failed_connections import detect_failed_connections
 from src.detection.authentication_burst import detect_authentication_bursts

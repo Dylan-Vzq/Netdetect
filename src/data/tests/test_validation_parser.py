@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from netdetect.data import CsvImportError, parse_csv
-from netdetect.data import validation
+from src.data.netdetect.data import CsvImportError, parse_csv
+from src.data.netdetect.data import validation
 
 SAMPLES = Path(__file__).resolve().parent.parent / "sample_data"
 HEADER = "timestamp,source_ip,destination_ip,source_port,destination_port,protocol,event_type,status\n"

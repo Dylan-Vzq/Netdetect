@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timedelta
 
-from netdetect.data import LogEvent
+from src.data.netdetect.data import LogEvent
 from src.detection.port_activity import detect_port_activity
 
 

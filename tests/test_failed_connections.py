@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timedelta
 
-from netdetect.data import LogEvent
+from src.data.netdetect.data import LogEvent
 from src.detection.failed_connections import detect_failed_connections
 
 

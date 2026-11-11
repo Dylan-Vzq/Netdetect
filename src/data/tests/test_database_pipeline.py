@@ -6,9 +6,9 @@ import unittest
 from datetime import datetime
 from pathlib import Path
 
-from netdetect.data import Database, DatabaseError, EventFilter, parse_csv
-from netdetect.data.parser import LogEvent, ParseResult
-from netdetect.data.validation import FileInfo
+from src.data.netdetect.data import Database, DatabaseError, EventFilter, parse_csv
+from src.data.netdetect.data.parser import LogEvent, ParseResult
+from src.data.netdetect.data.validation import FileInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "sample_data"

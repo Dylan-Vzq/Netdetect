@@ -1,7 +1,7 @@
 from collections import defaultdict
 from datetime import datetime, timedelta
 
-from netdetect.data import LogEvent, DetectionResult
+from src.data.netdetect.data import LogEvent, DetectionResult
 
 
 # Initial thresholds

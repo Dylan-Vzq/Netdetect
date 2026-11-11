@@ -3,8 +3,8 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
-from netdetect.data import Database, DatabaseError, DetectionResult, parse_csv
-from netdetect.data.normalizer import FieldError
+from src.data.netdetect.data import Database, DatabaseError, DetectionResult, parse_csv
+from src.data.netdetect.data.normalizer import FieldError
 
 SAMPLES = Path(__file__).resolve().parent.parent / "sample_data"
 

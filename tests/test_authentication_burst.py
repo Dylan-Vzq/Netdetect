@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timedelta
 
-from netdetect.data import LogEvent
+from src.data.netdetect.data import LogEvent
 from src.detection.authentication_burst import detect_authentication_bursts
 
 

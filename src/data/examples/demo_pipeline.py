@@ -1,6 +1,6 @@
 """Shows the whole data layer: import -> parse -> store -> analyse -> retrieve.
 
-Run from the project root:   python examples/demo_pipeline.py [path/to/log.csv]
+Run from the project root:   python -m src.data.examples.demo_pipeline [path/to/log.csv]
 Uses a temporary in-memory database, so nothing is written to your machine.
 The 'rule' below is a tiny stand-in; the real detection rules are Dylan's.
 """
@@ -9,9 +9,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from netdetect.data import (  # noqa: E402
+from src.data.netdetect.data import (
     CsvImportError, Database, DetectionResult, DuplicateImportError, EventFilter,
     import_log_file, run_analysis,
 )

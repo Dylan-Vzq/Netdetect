@@ -1,7 +1,7 @@
 import unittest
 
-from netdetect.data import normalizer as n
-from netdetect.data.normalizer import FieldError
+from src.data.netdetect.data import normalizer as n
+from src.data.netdetect.data.normalizer import FieldError
 
 
 class TimestampTests(unittest.TestCase):

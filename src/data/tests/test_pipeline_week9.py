@@ -5,7 +5,7 @@ import unittest
 from collections import defaultdict
 from pathlib import Path
 
-from netdetect.data import (
+from src.data.netdetect.data import (
     AnalysisError, CsvImportError, Database, DetectionResult, DuplicateImportError,
     EventFilter, import_log_file, run_analysis,
 )
@@ -112,10 +112,10 @@ class PipelineTests(unittest.TestCase):
 
 
 # each snippet runs in its own interpreter (-I = isolated), i.e. a genuinely separate "session".
-_PRELUDE = f"import sys; sys.path.insert(0, {str(ROOT)!r})\nfrom netdetect.data import *\n"
+_PRELUDE = f"import sys; sys.path.insert(0, {str(ROOT.parents[1])!r})\nfrom src.data.netdetect.data import *\n"
 _SESSION_1 = _PRELUDE + """
 import sys
-from tests.test_pipeline_week9 import failed_auth_burst
+from src.data.tests.test_pipeline_week9 import failed_auth_burst
 db_path, sample = sys.argv[1], sys.argv[2]
 with Database(db_path) as db:
     outcome = import_log_file(db, sample)
@@ -189,7 +189,7 @@ class PersistenceBetweenSessionsTests(unittest.TestCase):
     def test_database_upgrades_in_place(self):
         """A database file created (older indexes only) still opens and works."""
         import sqlite3
-        from netdetect.data import database as dbmod
+        from src.data.netdetect.data import database as dbmod
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "old.db"
             conn = sqlite3.connect(path)
